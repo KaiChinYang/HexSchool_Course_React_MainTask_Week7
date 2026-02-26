@@ -7,7 +7,11 @@ import Cart from "./pages/front/Cart";
 import NotFound from "./pages/front/NotFound";
 import Checkout from "./pages/front/CheckOut";
 import LoginPage from "./pages/LoginPage";
-import AdminPage from "./pages/AdminPage";
+import AdminLayout from "./layout/AdminLayout";
+import AdminProduct from "./pages/admin/AdminProduct";
+import AdminOrder from "./pages/admin/AdminOrder";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminOrderDetail from "./pages/admin/AdminOrderDetail";
 
 //路由表
 export const router = createHashRouter([
@@ -47,6 +51,24 @@ export const router = createHashRouter([
   },
   {
     path: "/admin",
-    element: <AdminPage/>
-  }
+    element: (
+      <ProtectedRoute>
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: "products",
+        element: <AdminProduct />,
+      },
+      {
+        path: "orders",
+        element: <AdminOrder />,
+      },
+      {
+        path: "orderDetail/:id",
+        element: <AdminOrderDetail/>
+      }
+    ],
+  },
 ]);

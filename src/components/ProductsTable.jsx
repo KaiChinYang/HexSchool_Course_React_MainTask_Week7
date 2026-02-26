@@ -7,7 +7,7 @@ export default function ProductsTable({
   products,
   pagination,
   getProducts,
-  onUpdateProduct,
+  // onUpdateProduct,
   onDeleteProduct,
 }) {
   //建立空資料串
@@ -131,10 +131,11 @@ export default function ProductsTable({
       <ProductModal
         templeteProduct={templeteProduct}
         setTempleteProduct={setTempleteProduct}
-        onUpdateProduct={onUpdateProduct}
-        onDeleteProduct={onDeleteProduct}
         productModalRef={productModalRef}
+        onDeleteProduct={onDeleteProduct}
         modalAction={modalAction}
+        getProducts={getProducts}
+        // onUpdateProduct={onUpdateProduct}
       />
       <Pagination pagination={pagination} onPageChange={getProducts} />
     </div>

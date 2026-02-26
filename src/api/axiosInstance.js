@@ -30,6 +30,8 @@ api.interceptors.request.use(
 // =====================
 //登入API
 api.login = (payload) => api.post("/admin/signin", payload);
+//登出API
+api.logOut = () => api.post(`logout`);
 //驗證登入API
 api.checkLogin = () => api.post("/api/user/check");
 //取得產品API
@@ -51,6 +53,13 @@ api.deleteProduct = (id) => api.delete(`/api/${API_PATH}/admin/product/${id}`);
 //上傳圖片API
 api.uploadImage = (formData) =>
   api.post(`/api/${API_PATH}/admin/upload`, formData);
+//取得訂單API
+api.getOrders = () => api.get(`/api/${API_PATH}/admin/orders`);
+//刪除單一訂單API
+api.deleteOrder = (id) => api.delete(`/api/${API_PATH}/admin/order/${id}`);
+//更新訂單API
+api.updateOrder = (orderId, data) =>
+  api.put(`/api/${API_PATH}/admin/order/${orderId}`, { data });
 //---------------------------------------------------------------客戶端
 //取得客戶端全部產品API
 api.clientGetProducts = () => api.get(`/api/${API_PATH}/products/all`);

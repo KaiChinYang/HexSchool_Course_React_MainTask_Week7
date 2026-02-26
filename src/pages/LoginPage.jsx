@@ -34,7 +34,7 @@ export default function LoginPage({ setIsAuth, getProducts }) {
       document.cookie = `PAPAYA_KG_TOKEN=${token};expires=${new Date(
         expired,
       )};`;
-      navigate('/admin');
+      navigate('/admin/products');
       // setIsAuth(true);
       // getProducts();
     } catch (error) {
@@ -45,7 +45,7 @@ export default function LoginPage({ setIsAuth, getProducts }) {
   };
   return (
     <div className="container login">
-      <h1>WeeK6</h1>
+      <h1>WeeK7</h1>
       <h1 className="text-danger h3 mb-3">請先登入</h1>
 
       <form className="form-floating" onSubmit={handleSubmit(onSubmit)}>

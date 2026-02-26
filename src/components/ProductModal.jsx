@@ -1,12 +1,55 @@
+import { useDispatch } from "react-redux";
 import api from "../api/axiosInstance"
+import { createAsyncMessage } from "../slice/messageSlice";
+import useMessage from "../hooks/useMessage";
 export default function ProductModal({
   templeteProduct,
   setTempleteProduct,
-  onUpdateProduct,
   productModalRef,
   onDeleteProduct,
   modalAction,
+  getProducts,
 }) {
+  const dispatch = useDispatch();
+    const { showError, showSuccess } = useMessage();
+  
+
+  const updateProducts = async (id, product, type) => {
+    if (!product) {
+      throw new Error("product is null");
+    }
+    const productData = {
+      data: {
+        ...product,
+        origin_price: Number(product.origin_price || 0),
+        price: Number(product.price || 0),
+        is_enabled: product.is_enabled ? 1 : 0,
+        imagesUrl: [...product.imagesUrl.filter((url) => url !== undefined)],
+      },
+    };
+    try {
+      const res = await api.updateProduct(type, id, productData);
+      console.log(res.data);
+      //彈出訊息
+      dispatch(createAsyncMessage(res.data));
+      await getProducts();
+      closeModal(); // ⭐ 成功後關 modal
+    } catch (error) {
+      console.dir(error.response?.data.message);
+      showError(type==="edit"? "更新產品失敗":"新增產品失敗");
+    }
+  };
+  const onUpdateProduct = async (product, type) => {
+    if (!product) {
+      console.error("product is null");
+      return;
+    }
+    try {
+      const res = await updateProducts(product.id, product, type);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   function handleModalInputChage(e) {
     const { name, value, type, checked } = e.target;
     //是不是chekcbox
@@ -368,7 +411,7 @@ export default function ProductModal({
                   type="button"
                   className="btn btn-primary"
                   onClick={() =>
-                    onUpdateProduct(templeteProduct, modalAction, closeModal)
+                    onUpdateProduct(templeteProduct, modalAction)
                   }
                 >
                   確認
